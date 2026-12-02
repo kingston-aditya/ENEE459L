@@ -63,19 +63,27 @@ def extract_audio_blows_s(
     return quantized_s
 
 
-def load_vision_timestamps(vision_arg: str) -> list[float]:
-    """Load vision timestamps from either a JSON file path or comma-separated floats."""
+def load_vision_timestamps(vision_arg: str, meta_path: Path | None = None) -> list[float]:
+    """Load vision decided_s timestamps from vision_events.json, a float list, or CSV string."""
+    offset_s = 0.0
+    if meta_path is not None and meta_path.exists():
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        offset_s = float(meta.get("audio_start_monotonic_s", 0.0))
+
     p = Path(vision_arg)
     if p.exists() and p.is_file():
         payload = json.loads(p.read_text(encoding="utf-8"))
         if isinstance(payload, list):
-            return [float(x) for x in payload]
+            if payload and isinstance(payload[0], dict):
+                return [float(ev["decided_s"]) - offset_s for ev in payload]
+            return [float(x) - offset_s for x in payload]
         if isinstance(payload, dict) and "vision_decided_s" in payload:
-            return [float(x) for x in payload["vision_decided_s"]]
+            return [float(x) - offset_s for x in payload["vision_decided_s"]]
         raise ValueError(
-            "Vision JSON file must be a list of floats or an object containing 'vision_decided_s'."
+            "Vision JSON must be a list of floats, a list of event dicts with 'decided_s', "
+            "or {'vision_decided_s': [...]}."
         )
-    return [float(x.strip()) for x in vision_arg.split(",") if x.strip()]
+    return [float(x.strip()) - offset_s for x in vision_arg.split(",") if x.strip()]
 
 
 def run_pipeline(
@@ -87,21 +95,23 @@ def run_pipeline(
     min_distance_s: float,
     threshold_ratio: float,
 ) -> dict[str, Any]:
-    """Run audio onset extraction and execute all skew_calib stages."""
-    audio_decided_s = extract_audio_blows_s(
+    raw_audio_s = extract_audio_blows_s(
         audio_path=audio_path,
         hop_ms=hop_ms,
         min_distance_s=min_distance_s,
         threshold_ratio=threshold_ratio,
     )
 
+    paired_audio_s, paired_vision_s, coarse_skew_s = auto_pair_blows(
+        raw_audio_s, vision_decided_s
+    )
+
     # Stage C: Pair blows and compute calibration statistics
-    samples_s = sc.skew_samples(audio_decided_s, vision_decided_s)
+    samples_s = sc.skew_samples(paired_audio_s, paired_vision_s)
     cal = sc.calibration(samples_s)
     compensated_s = sc.compensate(samples_s, cal["skew_ms"] / sc.MS_PER_S)
 
     # Grid theoretical floor & coverage geometry
-    # RMS of difference of two independent uniforms U(-a/2, a/2) and U(-b/2, b/2)
     rms_floor_ms = ((hop_ms**2 + frame_ms**2) / 12.0) ** 0.5
     knee = sc.coverage_knee(hop_ms=hop_ms, frame_ms=frame_ms)
     worst_case_ms = knee["full_ms"]
@@ -135,8 +145,12 @@ def run_pipeline(
             "window_s": window_s,
         },
         "timestamps": {
-            "audio_decided_s": audio_decided_s,
-            "vision_decided_s": vision_decided_s,
+            "raw_audio_count": len(raw_audio_s),
+            "raw_vision_count": len(vision_decided_s),
+            "blows_paired": len(paired_audio_s),
+            "coarse_skew_s": round(coarse_skew_s, 6),
+            "audio_decided_s": paired_audio_s,
+            "vision_decided_s": paired_vision_s,
             "skew_samples_s": samples_s,
             "compensated_residuals_s": compensated_s,
         },
@@ -276,6 +290,57 @@ def run_clock_analysis(
         },
     }
 
+def auto_pair_blows(
+    audio_s: list[float],
+    vision_s: list[float],
+    max_skew_s: float = 2.0,
+    bin_width_s: float = 0.05,
+    match_tol_s: float = 0.20,
+) -> tuple[list[float], list[float], float]:
+    """Automatically align and 1-to-1 pair audio/vision timestamps despite misses or extras.
+
+    Returns (paired_audio_s, paired_vision_s, coarse_skew_s).
+    """
+    if not audio_s or not vision_s:
+        raise sc.SkewError("Cannot pair events: one of the timestamp lists is empty.")
+
+    # 1. Estimate coarse skew via the densest histogram bin of pairwise differences (a - v)
+    diffs = [a - v for a in audio_s for v in vision_s if abs(a - v) <= max_skew_s]
+    if not diffs:
+        raise sc.SkewError(
+            f"No audio/vision pairs found within ±{max_skew_s}s. "
+            "Check that both streams use the same monotonic clock."
+        )
+
+    bins = np.arange(-max_skew_s, max_skew_s + bin_width_s, bin_width_s)
+    counts, edges = np.histogram(diffs, bins=bins)
+    best_bin = int(np.argmax(counts))
+    coarse_skew_s = float(0.5 * (edges[best_bin] + edges[best_bin + 1]))
+
+    # 2. Greedily match closest pairs around the coarse skew (1-to-1)
+    candidates = []
+    for i, a in enumerate(audio_s):
+        for j, v in enumerate(vision_s):
+            err = abs((a - v) - coarse_skew_s)
+            if err <= match_tol_s:
+                candidates.append((err, i, j))
+    candidates.sort()
+
+    used_a: set[int] = set()
+    used_v: set[int] = set()
+    matched_idx: list[tuple[int, int]] = []
+    for _, i, j in candidates:
+        if i not in used_a and j not in used_v:
+            used_a.add(i)
+            used_v.add(j)
+            matched_idx.append((i, j))
+
+    # Keep chronological order
+    matched_idx.sort(key=lambda pair: audio_s[pair[0]])
+    paired_a = [audio_s[i] for i, _ in matched_idx]
+    paired_v = [vision_s[j] for _, j in matched_idx]
+    return paired_a, paired_v, coarse_skew_s
+
 
 
 ## Main function for clock model
@@ -363,6 +428,12 @@ def main_skew_calib() -> None:
         default=Path("calibration_output.json"),
         help="Output JSON file path (default: calibration_output.json).",
     )
+    parser.add_argument(
+        "--meta",
+        type=Path,
+        default=Path("capture_meta.json"),
+        help="Path to capture_meta.json from capture_av.py for monotonic clock alignment.",
+    )
     parser.add_argument("--hop-ms", type=float, default=100.0, help="Audio hop size in ms.")
     parser.add_argument("--frame-ms", type=float, default=33.333, help="Video frame interval in ms.")
     parser.add_argument("--window-s", type=float, default=0.100, help="Declared fusion half-window in seconds.")
@@ -381,7 +452,7 @@ def main_skew_calib() -> None:
 
     args = parser.parse_args()
 
-    vision_ts = load_vision_timestamps(args.vision)
+    vision_ts = load_vision_timestamps(args.vision, meta_path=args.meta)
     result = run_pipeline(
         audio_path=args.audio_file,
         vision_decided_s=vision_ts,
@@ -399,7 +470,7 @@ def main_skew_calib() -> None:
 if __name__ == "__main__":
     # Run the functions one by one
     # to run skew_calib function
-    # main_skew_calib()
+    main_skew_calib()
 
     # to run clock_model function
-    main_clock_model()
+    # main_clock_model()
