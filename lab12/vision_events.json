@@ -1,0 +1,212 @@
+[
+  {
+    "capture_s": 763.536982,
+    "available_s": 763.570315,
+    "decided_s": 763.57341,
+    "label": "knock",
+    "score": 0.4556
+  },
+  {
+    "capture_s": 763.873581,
+    "available_s": 763.906914,
+    "decided_s": 763.909539,
+    "label": "knock",
+    "score": 0.6781
+  },
+  {
+    "capture_s": 766.20481,
+    "available_s": 766.238143,
+    "decided_s": 766.24195,
+    "label": "knock",
+    "score": 0.6458
+  },
+  {
+    "capture_s": 766.539099,
+    "available_s": 766.572432,
+    "decided_s": 766.575429,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 766.871563,
+    "available_s": 766.904896,
+    "decided_s": 766.908129,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 767.171814,
+    "available_s": 767.205147,
+    "decided_s": 767.208785,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 767.505009,
+    "available_s": 767.538342,
+    "decided_s": 767.542519,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 767.837962,
+    "available_s": 767.871296,
+    "decided_s": 767.874778,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 768.13917,
+    "available_s": 768.172504,
+    "decided_s": 768.175821,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 768.471848,
+    "available_s": 768.505181,
+    "decided_s": 768.509118,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 768.772332,
+    "available_s": 768.805665,
+    "decided_s": 768.810469,
+    "label": "knock",
+    "score": 0.5906
+  },
+  {
+    "capture_s": 769.104756,
+    "available_s": 769.13809,
+    "decided_s": 769.141617,
+    "label": "knock",
+    "score": 0.6284
+  },
+  {
+    "capture_s": 769.404763,
+    "available_s": 769.438096,
+    "decided_s": 769.441832,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 769.738041,
+    "available_s": 769.771375,
+    "decided_s": 769.774747,
+    "label": "knock",
+    "score": 0.6889
+  },
+  {
+    "capture_s": 770.071669,
+    "available_s": 770.105002,
+    "decided_s": 770.108452,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 770.405042,
+    "available_s": 770.438375,
+    "decided_s": 770.441812,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 770.704975,
+    "available_s": 770.738308,
+    "decided_s": 770.741879,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 771.038104,
+    "available_s": 771.071437,
+    "decided_s": 771.074841,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 771.371505,
+    "available_s": 771.404839,
+    "decided_s": 771.408395,
+    "label": "knock",
+    "score": 0.4282
+  },
+  {
+    "capture_s": 771.704475,
+    "available_s": 771.737809,
+    "decided_s": 771.741511,
+    "label": "knock",
+    "score": 0.4911
+  },
+  {
+    "capture_s": 772.337864,
+    "available_s": 772.371198,
+    "decided_s": 772.374758,
+    "label": "knock",
+    "score": 0.3443
+  },
+  {
+    "capture_s": 772.87195,
+    "available_s": 772.905284,
+    "decided_s": 772.90854,
+    "label": "knock",
+    "score": 0.3622
+  },
+  {
+    "capture_s": 773.204065,
+    "available_s": 773.237398,
+    "decided_s": 773.241216,
+    "label": "knock",
+    "score": 0.6133
+  },
+  {
+    "capture_s": 776.371872,
+    "available_s": 776.405205,
+    "decided_s": 776.410074,
+    "label": "knock",
+    "score": 0.4223
+  },
+  {
+    "capture_s": 776.703767,
+    "available_s": 776.737101,
+    "decided_s": 776.740551,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 777.004197,
+    "available_s": 777.03753,
+    "decided_s": 777.040909,
+    "label": "knock",
+    "score": 0.4181
+  },
+  {
+    "capture_s": 777.306059,
+    "available_s": 777.339392,
+    "decided_s": 777.342703,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 777.637218,
+    "available_s": 777.670551,
+    "decided_s": 777.674054,
+    "label": "knock",
+    "score": 1.0
+  },
+  {
+    "capture_s": 777.970547,
+    "available_s": 778.00388,
+    "decided_s": 778.007422,
+    "label": "knock",
+    "score": 0.7392
+  },
+  {
+    "capture_s": 778.303476,
+    "available_s": 778.336809,
+    "decided_s": 778.340097,
+    "label": "knock",
+    "score": 0.9428
+  }
+]

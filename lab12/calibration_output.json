@@ -1,0 +1,72 @@
+{
+  "inputs": {
+    "audio_file": "test_voice.wav",
+    "hop_ms": 100.0,
+    "frame_ms": 33.333,
+    "window_s": 0.1
+  },
+  "timestamps": {
+    "audio_decided_s": [
+      3.4000000000000004,
+      5.2,
+      5.800000000000001,
+      6.300000000000001,
+      7.2,
+      8.3
+    ],
+    "vision_decided_s": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0
+    ],
+    "skew_samples_s": [
+      2.4000000000000004,
+      3.2,
+      2.8000000000000007,
+      2.3000000000000007,
+      2.2,
+      2.3000000000000007
+    ],
+    "compensated_residuals_s": [
+      -0.1333333333333333,
+      0.6666666666666665,
+      0.26666666666666705,
+      -0.23333333333333295,
+      -0.3333333333333335,
+      -0.23333333333333295
+    ]
+  },
+  "calibration": {
+    "n": 6,
+    "skew_ms": 2533.3333333333335,
+    "skew_ms_uncertainty": 158.46485765339617,
+    "skew_spread_ms": 1000.0,
+    "residual_ms": 666.6666666666665,
+    "residual_rms_ms": 354.3381937578216
+  },
+  "floor_analysis": {
+    "residual_ms": 666.6666666666665,
+    "residual_rms_ms": 354.3381937578216,
+    "rms_floor_ms": 30.42900054361519,
+    "worst_case_ms": 66.6665,
+    "ratio_to_rms": 11.644752947108254,
+    "verdict": "far_above"
+  },
+  "coverage_geometry": {
+    "plateau_ends_ms": 33.3335,
+    "full_ms": 66.6665,
+    "coverage_at_plateau": 0.66667,
+    "declared_window_coverage": 1.0,
+    "uncompensated_half_window_ms": 3200.0
+  },
+  "window_check": {
+    "window_ms": 100.0,
+    "residual_ms": 666.6666666666665,
+    "margin": 0.15000000000000002,
+    "covers": false,
+    "comfortable": false
+  }
+}

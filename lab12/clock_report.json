@@ -1,0 +1,67 @@
+{
+  "wav_metadata": {
+    "audio_file": "test_voice.wav",
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "nominal_hz": 44100.0,
+    "sample_frames": 441000,
+    "nominal_duration_s": 10.0
+  },
+  "clock_drift": {
+    "elapsed_wall_s": 9.995,
+    "actual_hz": 44122.06103051526,
+    "ppm": 500.2501250625535,
+    "seconds_per_hour": 1.8009004502251924,
+    "session_minutes": 110.0,
+    "session_drift_s": 3.3016508254128527,
+    "session_surplus_samples": 145602.8014007068,
+    "budget_s": 0.25,
+    "minutes_to_exhaust_budget": 8.329166666666298
+  },
+  "quantisation_floor": {
+    "fps": 30.0,
+    "frame_ms": 33.333333333333336,
+    "hop_ms": 100.0,
+    "worst_case_ms": 66.66666666666667,
+    "rms_ms": 30.429030972509228,
+    "ratio": 2.1908902300206647,
+    "dominant": "hop",
+    "dominant_share": 0.9
+  },
+  "latency_ladders": {
+    "camera_ladder_ms": {
+      "readout_ms": 16.333,
+      "queue_ms": 100.0,
+      "preprocess_ms": 15.0,
+      "infer_ms": 35.0,
+      "total_ms": 166.333
+    },
+    "camera_rung_shares": {
+      "readout": 0.09819458556029169,
+      "queue": 0.6012036096264722,
+      "preprocess": 0.09018054144397084,
+      "infer": 0.21042126336926528
+    },
+    "audio_ladder_ms": {
+      "event_ms": 350.0,
+      "hop_ms": 100.0,
+      "infer_ms": 62.0,
+      "vote_ms": 200.0,
+      "total_ms": 712.0
+    },
+    "expected_skew_ms": 545.667
+  },
+  "stamp_validation": {
+    "missing_fields": [],
+    "clock_agreement_ms": 0.0,
+    "vision_queue_ms": 100.0,
+    "audio_stamp_triple": {
+      "capture_s": 0.0,
+      "available_s": 0.1,
+      "decided_s": 0.712,
+      "to_available_ms": 100.0,
+      "to_decided_ms": 612.0,
+      "total_ms": 712.0
+    }
+  }
+}
