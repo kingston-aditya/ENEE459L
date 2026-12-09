@@ -1,0 +1,91 @@
+{
+  "student_step_gflops": 0.18,
+  "kd_step_gflops": 4.279999999999999,
+  "step_multiplier": 23.777777777777775,
+  "inference_multiplier": 68.33333333333333,
+  "cached_step_gflops": 0.22555555555555554,
+  "cached_multiplier": {
+    "plain_step": 0.18,
+    "kd_step": 4.279999999999999,
+    "cached_step": 0.22555555555555554,
+    "multiplier": 1.2530864197530864,
+    "uncached_multiplier": 23.777777777777775,
+    "overhead_removed": 0.9888888888888889
+  },
+  "cache_bytes": {
+    "bytes": 40960000,
+    "per_view": 32,
+    "per_example": 32,
+    "mb": 40.96,
+    "gb": 0.04096,
+    "mode": "top-k",
+    "entries": 8,
+    "views": 1
+  },
+  "cache_reduction": {
+    "factor": 62.5,
+    "saved": 2519040000.0,
+    "fraction": 0.984,
+    "smaller": true
+  },
+  "run_minutes": 190.2222222222222,
+  "fits_in_session": {
+    "fits": false,
+    "minutes": 190.2222222222222,
+    "budget": 110.0,
+    "over": 80.2222222222222,
+    "factor": 1.729292929292929
+  },
+  "teacher_share": 0.9579439252336449,
+  "reconcile": {
+    "measured": 23.8,
+    "predicted": 23.777777777777775,
+    "predicted_teacher_backward": 69.33333333333333,
+    "gap": 0.0009345794392524826,
+    "gap_teacher_backward": 0.6567307692307692,
+    "agrees": true,
+    "diagnosis": "the ledger and the clock agree",
+    "tol": 0.25,
+    "cache_used": false
+  },
+  "gain_pts": {
+    "gain": 1.2000000000000028,
+    "multiplier": 23.777777777777775,
+    "extra": 22.777777777777775,
+    "per_unit": 0.05268292682926842
+  },
+  "survives": {
+    "result": "pass",
+    "gain": 1.2000000000000028,
+    "differential": 0.5,
+    "margin": 0.7000000000000028,
+    "why": "gain 1.20 points against a differential INT8 drop of 0.50, leaving 0.70"
+  },
+  "breakeven_table": [
+    {
+      "differential": 0.0,
+      "margin": 1.2000000000000028,
+      "survives": true
+    },
+    {
+      "differential": 0.5,
+      "margin": 0.7000000000000028,
+      "survives": true
+    },
+    {
+      "differential": 1.0,
+      "margin": 0.20000000000000284,
+      "survives": true
+    },
+    {
+      "differential": 1.2,
+      "margin": 2.886579864025407e-15,
+      "survives": true
+    },
+    {
+      "differential": 1.5,
+      "margin": -0.29999999999999716,
+      "survives": false
+    }
+  ]
+}

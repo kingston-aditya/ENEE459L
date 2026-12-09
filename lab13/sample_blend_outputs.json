@@ -1,0 +1,111 @@
+{
+  "kl": 0.060971666333124425,
+  "soft_target": [
+    0.7310585786300049,
+    0.2689414213699951
+  ],
+  "tsq_factor": 16.0,
+  "soft_term": 0.9755466613299926,
+  "hard_term": 0.31326168751822303,
+  "blended": {
+    "total": 0.6444041744241078,
+    "soft_weighted": 0.4877733306649963,
+    "hard_weighted": 0.15663084375911152,
+    "alpha": 0.5
+  },
+  "term_ratio": 3.1141588652562024,
+  "split": {
+    "soft_share": 0.7569369504797364,
+    "hard_share": 0.24306304952026364,
+    "total": 0.6444041744241078,
+    "even": false,
+    "alpha": 0.5
+  },
+  "balancing_alpha": 0.24306304952026364,
+  "balancing_alpha_table": [
+    {
+      "epoch": 1,
+      "soft": 0.9755466613299926,
+      "hard": 0.31326168751822303,
+      "balancing": 0.24306304952026364
+    },
+    {
+      "epoch": 2,
+      "soft": 0.62,
+      "hard": 0.25,
+      "balancing": 0.28735632183908044
+    },
+    {
+      "epoch": 3,
+      "soft": 0.31,
+      "hard": 0.19,
+      "balancing": 0.38
+    }
+  ],
+  "terms_at": {
+    "soft": 0.9755466613299926,
+    "hard": 0.31326168751822303,
+    "kl": 0.060971666333124536,
+    "tsq": 16.0,
+    "tsq_applied": true,
+    "ratio": 3.1141588652562024,
+    "T": 4.0
+  },
+  "epoch_terms": [
+    {
+      "epoch": 1,
+      "soft": 0.9755466613299926,
+      "hard": 0.31326168751822303,
+      "ratio": 3.1141588652562024,
+      "soft_share": 0.7569369504797364,
+      "hard_share": 0.24306304952026364,
+      "total": 0.6444041744241078,
+      "balancing": 0.24306304952026364,
+      "even": false
+    },
+    {
+      "epoch": 2,
+      "soft": 0.62,
+      "hard": 0.25,
+      "ratio": 2.48,
+      "soft_share": 0.7126436781609196,
+      "hard_share": 0.28735632183908044,
+      "total": 0.435,
+      "balancing": 0.28735632183908044,
+      "even": false
+    },
+    {
+      "epoch": 3,
+      "soft": 0.31,
+      "hard": 0.19,
+      "ratio": 1.631578947368421,
+      "soft_share": 0.62,
+      "hard_share": 0.38,
+      "total": 0.25,
+      "balancing": 0.38,
+      "even": false
+    }
+  ],
+  "ratio_trend": {
+    "n": 3,
+    "first": 3.1141588652562024,
+    "last": 1.631578947368421,
+    "change": -1.4825799178877814,
+    "factor": 0.5239228369404946,
+    "direction": "toward the labels",
+    "monotone": true,
+    "max": 3.1141588652562024,
+    "max_epoch": 1,
+    "min": 1.631578947368421,
+    "min_epoch": 3
+  },
+  "alpha_matches_split": {
+    "matches": false,
+    "declared": 0.5,
+    "balancing": 0.24306304952026364,
+    "gap": 0.2569369504797364,
+    "soft_share": 0.7569369504797364,
+    "assumed_share": 0.5,
+    "tol": 0.02
+  }
+}
